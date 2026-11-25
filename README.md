@@ -150,6 +150,20 @@ time-based evaluation may be more appropriate. Feature availability and target
 definition should be confirmed with the project lead before treating results
 as operationally reliable.
 
+
+## Automated tests
+
+Run the unit tests from the repository root:
+
+```bash
+python -m unittest discover -s tests -v
+```
+
+The tests cover schema/label validation, binary predictor validation, whole-day
+validation, deterministic stratified splitting, baseline metric generation,
+and leakage-report generation. GitHub Actions runs these tests and the complete
+Week 1 pipeline on pushes to `main` and `fix/**` branches and on pull requests.
+
 ## Week 1 outputs
 
 After running the pipeline, commit the generated split files and reports if
