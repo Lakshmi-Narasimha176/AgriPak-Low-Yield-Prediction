@@ -1,0 +1,18 @@
+WEEK 1 PIPELINE RUN SUMMARY
+Accuracy: 91.8700%
+Precision: 88.8407%
+Recall: 87.8000%
+F1-score: 88.3173%
+Features above absolute correlation 0.90: 0
+
+Top correlations:
+          feature  correlation  absolute_correlation strongest_category_level  above_threshold
+      rainfall_mm    -0.636409              0.636409                      NaN            False
+  fertilizer_used    -0.334198              0.334198                      NaN            False
+  irrigation_used    -0.266189              0.266189                      NaN            False
+    temperature_c    -0.068506              0.068506                      NaN            False
+        soil_type    -0.007628              0.007628         soil_type_Chalky            False
+           region     0.006768              0.006768              region_West            False
+weather_condition     0.003824              0.003824 weather_condition_Cloudy            False
+  days_to_harvest     0.002660              0.002660                      NaN            False
+             crop     0.000056              0.000056              crop_Barley            False
