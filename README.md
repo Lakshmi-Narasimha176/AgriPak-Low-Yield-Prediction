@@ -1,7 +1,8 @@
 # AgriPak Farms — Low-Yield Risk Prediction
 
-Week 1 machine-learning internship task: establish a reproducible data pipeline,
-train a Logistic Regression baseline, and perform an initial leakage sanity check.
+Week 1-2 machine-learning internship project: establish a reproducible data
+pipeline, compare classifiers with cross-validation, select a low-yield risk
+model, and perform an initial leakage sanity check.
 
 ## Objective
 
@@ -141,6 +142,30 @@ correlation-flagged in this run.
 See `reports/leakage_report.csv` for all computed values and flags, and
 `reports/leakage_findings.md` for the written interpretation.
 
+## Week 2: model comparison and selection
+
+The pipeline compares Logistic Regression, Decision Tree, Random Forest,
+Gradient Boosting, and a linear Support Vector Machine using the Week 1 cleaned
+data and the same stratified 80:20 split. Each model receives stratified 5-fold
+cross-validation on the training set, reporting means and standard deviations
+for accuracy, precision, recall, and F1. The held-out test set is evaluated
+once for each candidate.
+
+The project model is selected by highest mean CV recall, with mean CV F1 as a
+tie-breaker. Recall matters because a false negative leaves an at-risk field
+unflagged; F1 balances that priority against false alarms requiring follow-up.
+This is a selection rule, not a measured monetary cost for either error.
+
+On the supplied split, **Gradient Boosting** was selected: CV recall 87.99%
+(SD 0.78%) and test recall 87.83%; its test accuracy was 91.83%, precision
+88.72%, and F1 88.27%. The full model table is in
+[`reports/model_comparison.md`](reports/model_comparison.md) and
+[`reports/model_comparison.csv`](reports/model_comparison.csv).
+
+Run the complete Week 1-2 pipeline with `python -m src.run_pipeline`. It writes
+the comparison, selection rationale, and `models/project_model.joblib`, which
+is the selected pipeline refit on the complete training split.
+
 ## Important limitations
 
 This is a first baseline on the supplied dataset, not a validated farm-deployment
@@ -162,7 +187,7 @@ python -m unittest discover -s tests -v
 The tests cover schema/label validation, binary predictor validation, whole-day
 validation, deterministic stratified splitting, baseline metric generation,
 and leakage-report generation. GitHub Actions runs these tests and the complete
-Week 1 pipeline on pushes to `main` and `fix/**` branches and on pull requests.
+Week 1-2 pipeline on pushes to `main` and `fix/**` branches and on pull requests.
 
 ## Week 1 outputs
 

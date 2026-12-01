@@ -13,3 +13,7 @@ Thumbs.db
 
 # Generated model artifacts
 *.joblib
+
+# Keep the selected Week 2 model artifact in version control.
+!models/
+!models/project_model.joblib
